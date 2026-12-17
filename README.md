@@ -1,52 +1,59 @@
-# Cone Detection from Moving-Vehicle Video
+# Driverless Perception
 
-> Detecting traffic cones and recovering the path from moving-vehicle video using HSV color segmentation and YOLO.
+> Formula Student cone detection with HSV colour segmentation, plus YOLOv8 object tracking and an RGB-depth overlay, in Python and OpenCV.
 
-> 🚧 **Work in progress.** Code, data and results are being uploaded to this repository.
+| Cone detection (HSV) | Object tracking (YOLOv8) |
+|---|---|
+| ![Cone detection](media/cone_detection.gif) | ![YOLOv8 tracking](media/yolo_tracking.gif) |
 
-## Overview
+📄 **[Technical report and code review (PDF)](docs/Technical_Report.pdf)**
 
-Personal computer-vision project (2025). Video from a moving vehicle is processed frame by frame: HSV color segmentation isolates cone-colored regions, YOLO detects the cones, and the detections are used to recover the path between them.
+## What it does
 
-**My role:** Sole developer.
+- **Cone detection:** finds the yellow and blue boundary cones in onboard driverless-car video. Each frame is converted to HSV, thresholded for yellow and blue, cleaned with morphological closing and a region-of-interest mask, and turned into one box per cone from its contours.
+- **Object tracking:** runs a pretrained YOLOv8n model with BoT-SORT tracking on a highway front-camera video. Each detected car or truck gets a box, a class label and a persistent track ID.
+- **Depth overlay:** colours a 16-bit depth map with the JET colour map and blends it 50/50 onto the matching RGB image.
 
-## Highlights
+![HSV processing steps](media/hsv_pipeline.png)
 
-- HSV color segmentation to isolate cone candidates
-- YOLO object detection
-- Combination of both methods for reliable detection
-- Path recovery from detected cone positions
+## Results and review
 
-## Tools
+Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.pdf) also reviews the code and covers its 14 findings with fixes. The main ones:
 
-Python · OpenCV · YOLO · NumPy
+- A wrong constructor call stops the cone script from running as committed.
+- The YOLO script never closes its output video when the input ends.
+- The 16-bit depth map is cut to 8 bits before it is normalised.
+- Yellow cones split into two boxes, distant cones are missed, and stickers on the car's own livery are detected as cones.
 
 ## Repository structure
 
 ```
-cone-detection-yolo/
-├── src/          # Detection and path-recovery code
-├── notebooks/    # Experiments and visualizations
-├── models/       # Model config (trained weights are not tracked)
-├── data/         # Sample frames / video links (large videos are not tracked)
-└── results/      # Output frames, GIFs and plots
+driverless-perception/
+├── cone_detection/
+│   ├── cone_detection.py          # HSV cone detector
+│   ├── data/                      # put car.mp4 here (not stored, 70 MB)
+│   └── results/
+├── object_tracking/
+│   ├── tracking_and_depth.py      # YOLOv8 tracking + depth overlay
+│   ├── data/                      # rgb.png, depth.png, Objects.txt (+ front_feedback.mp4, not stored)
+│   └── results/depth_overlay.jpg
+├── media/                         # GIF previews and figures
+└── docs/                          # Technical report (PDF + Markdown)
 ```
 
-## Getting started
+## Running
 
 ```bash
-git clone https://github.com/mohamed-ashry21/cone-detection-yolo.git
-cd cone-detection-yolo
 pip install -r requirements.txt
+python cone_detection/cone_detection.py          # press q to stop
+python object_tracking/tracking_and_depth.py     # press z to stop; downloads yolov8n.pt on first run
 ```
 
-_Usage instructions will be added with the code._
+The input videos are too large for the repository. Put them in the `data/` folders first. The scripts are kept exactly as submitted. The cone script needs the one-line constructor fix (P1 in the report) before it runs.
 
-## Results
+## Tools
 
-_Output frames and GIFs will be added here._
-
-<!-- ![Result](results/example.gif) -->
+Python · OpenCV · NumPy · Ultralytics YOLOv8 · BoT-SORT
 
 ## Author
 
