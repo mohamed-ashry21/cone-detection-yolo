@@ -35,6 +35,8 @@ class Node:
             Begin = True
             while Begin:
                 Begin, frame = video.read()
+                if not Begin:                 
+                    break
                 resized_frame = cv2.resize(frame, (800, 600))
                 results = model.track(resized_frame, persist=True)
                 framex = results[0].plot()
@@ -60,8 +62,6 @@ class Node:
     def process_depth_photo(self, output_path):
 
         try:
-            #rgb_path = os.path.join("c:\\", "Python", "CUERT", "rgb.png")
-            #depth_path = os.path.join("c:\\", "Python", "CUERT", "depth.png")
 
             rgb_image = cv2.imread(self.image_path)  # Path to RGB image
             depth_map = cv2.imread(self.depth_path , cv2.IMREAD_GRAYSCALE)  # Load depth in grayscale
