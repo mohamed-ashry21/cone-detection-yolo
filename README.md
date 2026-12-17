@@ -6,7 +6,7 @@
 |---|---|
 | ![Cone detection](media/cone_detection.gif) | ![YOLOv8 tracking](media/yolo_tracking.gif) |
 
-📄 **[Technical report and code review (PDF)](docs/Technical_Report.pdf)**
+📄 **[Technical report and code review](docs/Technical_Report.md)**
 
 ## What it does
 
@@ -18,9 +18,9 @@
 
 ## Results and review
 
-Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.pdf) also reviews the code and covers its 14 findings with fixes. The main ones:
+Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.md) also reviews the code and covers its 14 findings with fixes. The main ones:
 
-- A wrong constructor call stops the cone script from running as committed.
+- A wrong constructor call stopped the cone script from running (now fixed).
 - The YOLO script never closes its output video when the input ends.
 - The 16-bit depth map is cut to 8 bits before it is normalised.
 - Yellow cones split into two boxes, distant cones are missed, and stickers on the car's own livery are detected as cones.
@@ -49,7 +49,7 @@ python cone_detection/cone_detection.py          # press q to stop
 python object_tracking/tracking_and_depth.py     # press z to stop; downloads yolov8n.pt on first run
 ```
 
-The input videos are too large for the repository. Put them in the `data/` folders first. The scripts are kept exactly as submitted. The cone script needs the one-line constructor fix (P1 in the report) before it runs.
+The input videos are too large for the repository. Put them in the `data/` folders first.
 
 ## Tools
 

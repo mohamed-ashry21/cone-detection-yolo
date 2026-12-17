@@ -66,7 +66,7 @@ A 16-bit depth map is scaled to 0 to 255, coloured with the JET colour map, and 
 
 | # | Severity | Script | Finding | Fix |
 |--|---|-----|------------------------|---------------|
-| P1 | High | `cone_detection.py` | `main()` calls `perception(input)` with one argument, but `__init__` requires two (`video_path`, `cars_image_path`), so the script stops with a `TypeError` before processing | Give the second argument a default: `def __init__(self, video_path, cars_image_path=None)` |
+| P1 | High | `cone_detection.py` | `main()` calls `perception(input)` with one argument, but `__init__` requires two (`video_path`, `cars_image_path`), so the script stopped with a `TypeError` before processing | **Fixed:** the second argument now defaults to `None` |
 | P2 | Medium | `cone_detection.py` | The input is opened as `car.mp4`, but the file is `Car.mp4`. This works on Windows but fails on Linux and macOS, where file names are case-sensitive | Use the exact file name |
 | P3 | Low | `cone_detection.py` | `os.makedirs("results")` is relative to the current folder, not the script's folder. Run from elsewhere, the `VideoWriter` fails silently and writes no file | `os.makedirs(results_dir, exist_ok=True)` |
 | P4 | Medium | `cone_detection.py` | **Split yellow cones:** the black band gives two boxes per cone | Close with a tall kernel (e.g. 5 × 15), or merge boxes that overlap horizontally |
