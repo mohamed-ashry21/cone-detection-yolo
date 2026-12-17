@@ -14,7 +14,7 @@ This repository holds two computer-vision tasks written in Python with OpenCV fo
 | **Cone detection** | `cone_detection/cone_detection.py` | Onboard video of a Formula Student driverless car on a yellow and blue cone track | Video with every yellow and blue cone boxed |
 | **Object tracking and depth overlay** | `object_tracking/tracking_and_depth.py` | Highway front-camera video; an RGB image with its depth map | Video with tracked, labelled objects (YOLOv8); RGB-depth heat-map overlay |
 
-Both scripts ran and produced the result files shown here. The review in section 4 lists issues that stop the scripts from running as committed, or that limit accuracy, with fixes for each.
+Both scripts ran and produced the result files shown here. The review in section 4 lists the issues found. The ones that stopped the scripts from running (P1, T1, T2) have since been fixed; the rest are accuracy improvements, each with a suggested fix.
 
 # 2. Cone detection by HSV colour segmentation
 
@@ -74,7 +74,7 @@ A 16-bit depth map is scaled to 0 to 255, coloured with the JET colour map, and 
 | P6 | Medium | `cone_detection.py` | **Far cones missed:** a fixed 250 px² minimum area and an ROI that drops the top 50 px | Make the minimum area depend on the image row (smaller near the horizon), and widen the ROI up to the horizon |
 | P7 | Low | `cone_detection.py` | Resizing 16:9 video to 900 × 600 squashes it horizontally | Resize to 960 × 540 |
 | P8 | Low | `cone_detection.py` | `HSVconv.py` is empty and `Image_classifier()` is a stub. The ROI mask is shown in a debug window on every run | Remove them, or finish them as an HSV threshold-tuning tool |
-| T1 | Medium | `tracking_and_depth.py` | When the video ends, `video.read()` returns `(False, None)` and `cv2.resize(None)` raises an error before the loop can stop. The output file is still complete, because the writer is closed when it is cleaned up, but the function prints an error and reports failure | Add `if not Begin: break` straight after `video.read()` |
+| T1 | High | `tracking_and_depth.py` | When the video ended, `video.read()` returned `(False, None)` and `cv2.resize(None)` raised an error before the loop could stop, so the function always reported failure | **Fixed:** `if not Begin: break` now runs straight after `video.read()` |
 | T2 | High | `tracking_and_depth.py` | `cv2.imwrite(output_path)` after the loop had no image argument, so it always raised an error | **Fixed:** replaced with `out.release()`, so the output video is closed properly |
 | T3 | Medium | `tracking_and_depth.py` | The output is fixed at 24 fps and 800 × 600, which squashes the 16:9 video | Read the source's `CAP_PROP_FPS`, and resize to 960 × 540 |
 | T4 | Medium | `tracking_and_depth.py` | The 16-bit depth PNG is read with `IMREAD_GRAYSCALE`, which converts it to 8-bit before normalising. Only about 97 grey levels are left (values 16 to 112), so depth detail is lost | Read with `cv2.IMREAD_UNCHANGED`, then normalise the 16-bit values |
