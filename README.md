@@ -6,7 +6,7 @@
 |---|---|
 | ![Cone detection](media/cone_detection.gif) | ![YOLOv8 tracking](media/yolo_tracking.gif) |
 
-📄 **[Technical report and code review](docs/Technical_Report.md)**
+📄 **[Technical report](docs/Technical_Report.md)**
 
 ## What it does
 
@@ -16,14 +16,9 @@
 
 ![HSV processing steps](media/hsv_pipeline.png)
 
-## Results and review
+## Results
 
-Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.md) also reviews the code and covers its 14 findings with fixes. The main ones:
-
-- A wrong constructor call stopped the cone script from running (now fixed).
-- The YOLO script crashed at the end of the video and didn't close its output file properly (now fixed).
-- The 16-bit depth map is cut to 8 bits before it is normalised.
-- Yellow cones split into two boxes, distant cones are missed, and stickers on the car's own livery are detected as cones.
+Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.md) covers the method, results and next steps.
 
 ## Repository structure
 
