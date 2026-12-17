@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 class perception:
-    def __init__(self,video_path,cars_image_path):
+    def __init__(self,video_path,cars_image_path=None):
         self.video_path=video_path
         self.cars_image_path_=cars_image_path
         #self.lanes_path=lanes_image_path
