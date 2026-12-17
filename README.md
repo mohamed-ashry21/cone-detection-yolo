@@ -21,7 +21,7 @@
 Both scripts ran and produced their output videos and images. Near and medium-range cones are detected reliably, with no confusion between the two colours. The [report](docs/Technical_Report.md) also reviews the code and covers its 14 findings with fixes. The main ones:
 
 - A wrong constructor call stopped the cone script from running (now fixed).
-- The YOLO script never closes its output video when the input ends.
+- The YOLO script didn't close its output video properly (now fixed).
 - The 16-bit depth map is cut to 8 bits before it is normalised.
 - Yellow cones split into two boxes, distant cones are missed, and stickers on the car's own livery are detected as cones.
 

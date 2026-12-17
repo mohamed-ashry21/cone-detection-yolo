@@ -48,7 +48,7 @@ class Node:
                 #if Key == ord('D'):
                     continue
                 
-            cv2.imwrite(output_path)
+            out.release()
             video.release()
             cv2.destroyAllWindows()
             
